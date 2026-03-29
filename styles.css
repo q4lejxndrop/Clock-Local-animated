@@ -14,6 +14,16 @@
     src: url('fonts/digital-timeless-demo.regular.otf') format('truetype');
 }
 
+a {
+    position: absolute;
+    top: 0;
+    right: 0;
+    font-family: monospace;
+    color: #8929ff;
+    margin: .5rem 1rem 0 0;
+    text-decoration: none;
+}
+
 body {
   display: flex;
   justify-content: center;
@@ -75,7 +85,6 @@ body {
 .ampm {
   font-size: 1.5rem;
   line-height: 1;
-  color: #0ff;
   user-select: none;
 
     &:hover {transform: translateY(0) !important};
@@ -107,18 +116,15 @@ body {
   color: #0f0;
 } */
 
-.char-0 { 
-    color: white; 
-    font-size: 24rem;
-}
+.char-0 { color: white; font-size: 24rem;}
 .char-1 { color: #8929ff; font-size: 12rem; padding-bottom: 2.9rem;}
 .char-2 { color: gray; font-size: 35px; padding: 35px;}
 .char-3 { color: white; font-size: 12rem;   padding-bottom: 2.9rem;}
 .char-4 { color: #8929ff; font-size: 6rem;   padding-bottom: 4.4rem;}
 .char-5 { color: gray; font-size: 35px; padding: 35px;}
-.char-6 { color: #6b6b6b ; font-size: 5.6rem;  padding-bottom: 6.6rem; }
-.char-7 { color: #8929ff; font-size: 4rem;   padding-bottom: 7rem; animation: clock-live 1s ease infinite forwards; opacity: .5;}
-.char-8 { color: lime; font-size: 37px; padding: 1rem; }
+.char-6 { color: #6b6b6b ; font-size: 5.6rem;  padding-bottom: 6.6rem;}
+.char-7 { color: #8929ff; font-size: 4rem; padding-bottom: 7rem; animation: clock-live 1s ease infinite forwards; opacity: .5;}
+.char-8 { color: lime; font-size: 37px; padding: 1rem;}
 .char-9 { color: #8929ff; font-size: 50px;   margin: -20px 0;}
 .char-10 { color: #8929ff; font-size: 50px;   margin: 20px 0;}
 
@@ -142,9 +148,6 @@ body {
       
     }
 }
-
-
-
 
 .loader {
   z-index: -1;
@@ -203,4 +206,38 @@ body {
   100% {
     transform: rotate(360deg);
   }
+}
+
+@media screen and (max-width: 700px) {
+  body {
+    overflow: hidden;
+  }
+
+  #container-clock {
+    width: 100vw;
+    overflow: hidden;
+  }
+  
+  #reloj {
+  position: fixed;
+  transform: scale(.5);
+  display: flex;
+  justify-content: center;
+  padding: 1rem 0rem;
+  }
+
+  .loader {
+  transform: scale(70);
+  overflow: hidden;
+}
+
+/* 🎯 AM/PM vertical */
+.ampm-container {
+  margin-left: 0px;
+}
+
+
+.char-6 { padding-left: 10rem;}
+.char-7 { padding-bottom: 7rem;}
+.char-8 { padding: 0 3rem;}   
 }
