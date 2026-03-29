@@ -1,0 +1,206 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+@font-face {
+    font-family: base;
+    src: url('fonts/Urbanosta.otf') format('truetype');
+}
+
+@font-face {
+    font-family: ampm;
+    src: url('fonts/digital-timeless-demo.regular.otf') format('truetype');
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  height: 100vh;
+  background: #000000;
+  color: #8929ff;
+  font-family: base, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+
+#container-clock {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  flex-wrap: wrap;
+  height: 100vh;
+  color: #8929ff;
+  font-family: base, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  padding: 1rem;
+}
+
+#reloj {
+  z-index: 1;
+  transform: scale(.8);
+  position: fixed;
+  display: inline-block;
+  align-items: end;
+  flex-wrap: wrap;
+  font-size: 8rem;
+  overflow: hidden;
+  padding: 6rem 0 2rem 2rem;
+  user-select: none;
+}
+
+
+.char {
+  display: inline-block;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+
+/* 🎯 AM/PM vertical */
+.ampm-container {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: .1rem;
+  margin-left: 40px;
+}
+
+
+.ampm {
+  font-size: 1.5rem;
+  line-height: 1;
+  color: #0ff;
+  user-select: none;
+
+    &:hover {transform: translateY(0) !important};
+}
+/* .hora { 
+    color: #fff;
+    font-size: 16rem;
+ }
+
+.minuto { 
+    color: #0ff;
+    font-size: 8rem;
+ }
+
+.segundo { 
+    color: #8926b5;
+    font-size: 4rem;
+ }
+ 
+.dos-puntos { 
+    margin: 0 5px; 
+    opacity: 0.7;
+}
+
+    
+.ampm {
+  font-size: 1.5rem;
+  margin-left: 10px;
+  color: #0f0;
+} */
+
+.char-0 { 
+    color: white; 
+    font-size: 24rem;
+}
+.char-1 { color: #8929ff; font-size: 12rem; padding-bottom: 2.9rem;}
+.char-2 { color: gray; font-size: 35px; padding: 35px;}
+.char-3 { color: white; font-size: 12rem;   padding-bottom: 2.9rem;}
+.char-4 { color: #8929ff; font-size: 6rem;   padding-bottom: 4.4rem;}
+.char-5 { color: gray; font-size: 35px; padding: 35px;}
+.char-6 { color: #6b6b6b ; font-size: 5.6rem;  padding-bottom: 6.6rem; }
+.char-7 { color: #8929ff; font-size: 4rem;   padding-bottom: 7rem; animation: clock-live 1s ease infinite forwards; opacity: .5;}
+.char-8 { color: lime; font-size: 37px; padding: 1rem; }
+.char-9 { color: #8929ff; font-size: 50px;   margin: -20px 0;}
+.char-10 { color: #8929ff; font-size: 50px;   margin: 20px 0;}
+
+
+
+.char:hover {
+  transform: translateY(-10px);
+  color: #8929ff;
+}
+
+
+@keyframes clock-live {
+    from {
+        color: transparent;
+        transform: translateY(-100px);
+    }
+
+    to {
+        transform: translateY(0px);
+        opacity: 1;
+      
+    }
+}
+
+
+
+
+.loader {
+  z-index: -1;
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform: scale(29);
+  border-radius: 50%;
+  border: 1px solid;
+  width: 30px;
+  height: 30px;
+  color: rgb(39, 39, 39);
+  opacity: .3;
+  margin: 0 auto;
+}
+
+.loader::after {
+  position: absolute;
+  width: 0px;
+  height: 10px;
+  display: block;
+  border-left: 1px solid #8929ff;
+  content: '';
+  left: 14px;
+  border-radius: 1px;
+  top: 4px;
+  animation-duration: .3s;
+}
+
+.loader::before {
+  position: absolute;
+  width: 0px;
+  height: 10px;
+  display: block;
+  border-left: 1px solid #fff;
+  content: '';
+  left: 14px;
+  border-radius: 1px;
+  top: 4px;
+  animation-duration: 20s;
+}
+
+.loader::before,.loader::after {
+  transform-origin: bottom;
+  animation-name: dial;
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+}
+
+@keyframes dial {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}

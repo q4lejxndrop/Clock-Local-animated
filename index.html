@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div id="container-clock">
+    <div id="reloj"></div>
+</div>
+
+<div class="loader"></div>
+
+<!-- <script>
+    function actualizarReloj() {
+      const ahora = new Date();
+
+      const partes = new Intl.DateTimeFormat("en-US", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: true
+      }).formatToParts(ahora);
+
+      const reloj = document.getElementById("reloj");
+      reloj.innerHTML = ""; // limpiar
+
+      partes.forEach(p => {
+        const span = document.createElement("span");
+
+        switch (p.type) {
+          case "hour":
+            span.className = "hora";
+            break;
+          case "minute":
+            span.className = "minuto";
+            break;
+          case "second":
+            span.className = "segundo";
+            break;
+          case "literal":
+            span.className = "dos-puntos";
+            break;
+          case "dayPeriod":
+            span.className = "ampm";
+            break;
+        }
+
+        span.textContent = p.value;
+        reloj.appendChild(span);
+      });
+
+      const delay = 1000 - ahora.getMilliseconds();
+      setTimeout(actualizarReloj, delay);
+    }
+
+    actualizarReloj();
+</script> -->
+
+<script>
+    function actualizarReloj() {
+      const ahora = new Date();
+
+      const partes = new Intl.DateTimeFormat("en-US", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: true
+      }).formatToParts(ahora);
+
+      const reloj = document.getElementById("reloj");
+      reloj.innerHTML = "";
+
+      let index = 0;
+
+      partes.forEach(p => {
+
+        // 🔥 AM / PM en vertical
+        if (p.type === "dayPeriod") {
+          const contenedor = document.createElement("div");
+          contenedor.className = "ampm-container";
+
+          p.value.split("").forEach(char => {
+            const span = document.createElement("span");
+            span.className = `char ampm char-${index}`;
+            span.textContent = char;
+
+            contenedor.appendChild(span);
+            index++;
+          });
+
+          reloj.appendChild(contenedor);
+
+        } else {
+          // resto de caracteres
+          p.value.split("").forEach(char => {
+            const span = document.createElement("span");
+
+            span.className = `char char-${index}`;
+            span.textContent = char;
+
+            reloj.appendChild(span);
+            index++;
+          });
+        }
+
+      });
+
+      // ⏱ sincronización exacta
+      const delay = 1000 - ahora.getMilliseconds();
+      setTimeout(actualizarReloj, delay);
+    }
+
+    actualizarReloj();
+</script>
+</body>
+</html>
